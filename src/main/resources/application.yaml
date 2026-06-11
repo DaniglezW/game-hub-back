@@ -9,11 +9,10 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=require
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    url: jdbc:postgresql://localhost:5432/gamehub?sslmode=prefer
+    username: postgres
+    password: ""
     driver-class-name: org.postgresql.Driver
-    initialization-mode: always
   jpa:
     hibernate:
       ddl-auto: update
