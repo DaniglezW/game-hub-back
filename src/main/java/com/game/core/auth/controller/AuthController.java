@@ -9,12 +9,14 @@ import com.game.core.common.exception.PracticeException;
 import com.game.core.common.util.Constants;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @Slf4j
 @RestController
+@ConditionalOnProperty(name = "jwt.enabled", havingValue = "true")
 public class AuthController implements IAuthControllerAPI {
 
     private final IAuthService authService;

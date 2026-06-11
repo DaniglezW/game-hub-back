@@ -36,7 +36,8 @@ spring:
     allow-circular-references: true
 
 jwt:
-  secret: ${JWT_SECRET}
+  enabled: ${JWT_ENABLED:false}
+  secret: ${JWT_SECRET:}
   token-validity: 3600000
 
 cors:

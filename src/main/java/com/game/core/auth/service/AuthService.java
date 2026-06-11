@@ -8,6 +8,7 @@ import com.game.core.user.entity.Role;
 import com.game.core.user.entity.User;
 import com.game.core.user.repository.UsersRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 
 @Service
+@ConditionalOnProperty(name = "jwt.enabled", havingValue = "true")
 public class AuthService implements IAuthService {
 
     private final UsersRepository userRepository;

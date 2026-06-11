@@ -3,12 +3,14 @@ package com.game.core.user.service;
 import com.game.core.user.entity.User;
 import com.game.core.user.repository.UsersRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
+@ConditionalOnProperty(name = "jwt.enabled", havingValue = "true")
 public class CustomUserDetailsService implements UserDetailsService {
 
 

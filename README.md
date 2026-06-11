@@ -6,7 +6,7 @@ Documentación completa del proyecto: **[../README.md](../README.md)**
 
 ## Inicio rápido
 
-Configurar variables de entorno (PostgreSQL y JWT):
+Configurar variables de entorno (PostgreSQL; JWT opcional):
 
 ```powershell
 $env:DB_HOST="localhost"
@@ -14,7 +14,8 @@ $env:DB_PORT="5432"
 $env:DB_NAME="gamehub"
 $env:DB_USERNAME="postgres"
 $env:DB_PASSWORD="tu_password"
-$env:JWT_SECRET="clave-secreta-larga"
+# JWT desactivado por defecto — no hace falta JWT_SECRET para los juegos arcade
+$env:JWT_ENABLED="false"
 ```
 
 ```bash
