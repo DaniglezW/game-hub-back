@@ -1,0 +1,21 @@
+# Blueprint de ejemplo para Render.
+# Puedes desplegar con Docker desde el repo o pegar estas env vars a mano en el dashboard.
+#
+# Nota: el plan free de Postgres en Render ya no está disponible en muchas cuentas.
+# Usa Neon/Supabase (DATABASE_URL) o un Postgres de pago en Render.
+
+services:
+  - type: web
+    name: game-hub-back
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_ENABLED
+        value: "false"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: PORT
+        value: "8082"

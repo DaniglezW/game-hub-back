@@ -73,3 +73,14 @@ mvn package
 ```
 
 Docker: ver `Dockerfile` en este directorio.
+
+## Despliegue en Render
+
+1. Crea un **Web Service** desde este repo (runtime **Docker**).
+2. Health check path: `/health`.
+3. Variables de entorno:
+   - `DATABASE_URL` — Postgres (Neon/Supabase o Postgres de Render)
+   - `CORS_ALLOWED_ORIGINS` — orígenes del front, p. ej. `https://game-hub-lake-two.vercel.app`
+   - `JWT_ENABLED=false`
+4. En Vercel (front), define `NEXT_PUBLIC_API_URL` con la URL pública del servicio Render (sin `/` final) y vuelve a desplegar.
+5. En el plan free, el servicio se duerme: el front muestra un loader al despertarlo.
